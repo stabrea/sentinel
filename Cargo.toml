@@ -1,0 +1,25 @@
+[package]
+name = "sentinel"
+version = "0.1.0"
+edition = "2021"
+authors = ["stabrea"]
+description = "File integrity monitoring CLI for financial compliance (SOX, PCI-DSS)"
+license = "MIT"
+repository = "https://github.com/stabrea/sentinel"
+keywords = ["security", "compliance", "file-integrity", "monitoring", "audit"]
+categories = ["command-line-utilities", "filesystem"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+walkdir = "2"
+colored = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
